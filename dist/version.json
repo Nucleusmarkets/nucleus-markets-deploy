@@ -1,6 +1,6 @@
 {
-  "commit": "7d702be",
-  "subject": "Pop the sidebar out on hover, drop the last Grok still, stop the contradiction",
-  "body": "HOVERING the collapsed rail slides the panel out over the content, and it slides\nback when the pointer leaves. It overlays rather than pushes - reflowing the\nwhole page on a hover would be worse than the rail ever was - and focus opens it\ntoo, so a keyboard gets what a mouse gets. The rail's tooltips hide while the\npanel is out, since it is already showing the same names.\n\nTHE DIVE section drops the Grok still. It was the same artwork already pulled\nfrom the hero, so the page no longer carries it anywhere.\n\nTHE CONTRADICTION is closed. The public page lists TradeLocker as available\nwhile the portal told every customer \"the trading platform is not connected\nyet\". The portal now says their TradeLocker account isn't open yet and that we\nwill email them when it can be funded and traded. Both statements are true, and\nnothing claims a platform is live that is not.\n\nThat is the smaller half of the problem. The larger half is that the public page\nsays Available at all, and whether that is right is a business call, not mine -\nit is in the mail to both partners.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-11-29T06:38:37.434Z"
+  "commit": "13cb288",
+  "subject": "Stop preloading the hero still",
+  "body": "The landing page paints its hero on a canvas now, so the preload spent a\nhigh-priority fetch on an image the page never shows. It stays as the og:image,\nwhich is a separate job.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-11-29T06:40:04.373Z"
 }
