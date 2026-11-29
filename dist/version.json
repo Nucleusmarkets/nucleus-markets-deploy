@@ -1,6 +1,6 @@
 {
-  "commit": "13cb288",
-  "subject": "Stop preloading the hero still",
-  "body": "The landing page paints its hero on a canvas now, so the preload spent a\nhigh-priority fetch on an image the page never shows. It stays as the og:image,\nwhich is a separate job.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-11-29T06:40:04.373Z"
+  "commit": "f45f5ad",
+  "subject": "Expand the sidebar in place on hover instead of popping a second column",
+  "body": "The two-column version put the icons in a rail and the labels in a panel beside\nit, so hovering produced two columns of icons - the rail's, and the panel's\nown. Wrong shape.\n\nIt is one sidebar now. Collapsed it is a 76px rail of icons; hovering widens it\nin place to 260px, the icons staying exactly where they are and the labels\narriving beside them, and it narrows again when the pointer leaves. While\npeeking it is translucent and floats over the page, so the content stays\nvisible underneath and it reads as an overlay rather than a second page.\n\nThe page keeps its rail-width padding through a peek, so nothing reflows -\nreflowing a whole dashboard on a hover is worse than the rail ever was. The\narrow pins it open, and that does move the content, because that is a choice\nrather than a hover.\n\nLabels stay in the DOM and fade, with the aside clipping them while it is\nnarrow, so the thing slides rather than pops. Tooltips are gone: hovering now\nshows the real labels, which is what a tooltip was standing in for.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-11-29T06:54:33.080Z"
 }
