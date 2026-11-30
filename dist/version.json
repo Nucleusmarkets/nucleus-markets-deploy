@@ -1,6 +1,6 @@
 {
-  "commit": "2f309df",
-  "subject": "Tighten the front page: less air, fewer words",
-  "body": "SPACING. Every section was on py-28/py-36 - 112 to 144px a side, so up to\n288px of nothing between one heading and the next. All of them are on py-16/\npy-20 now, and the three desk sections on py-14/py-16 since they run\nconsecutively and were the longest stretch on the page.\n\nThe 10X band was the worst of it: a 600px canvas with a 250px clearance under\nit before anything appeared, which is most of a screen of empty. The band is\n440px and the clearance 150px. The orbit stage drops from 640px to 520px.\n\nWORDS. The leads I wrote last pass argued their case and then kept going. Each\none keeps the argument and loses the throat-clearing - NucleusBook opens on\n\"a statement tells you what happened\" rather than warming up to it, and the\nfourteen supporting points say the same things in fewer words. Nothing was\ndropped: no claim, no caveat, no risk line.\n\nSame for the section bodies on Markets, Accounts, Why Nucleus, Dive and Get\nstarted.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-11-30T10:29:23.353Z"
+  "commit": "e8def97",
+  "subject": "One background from the journal down, and the entrance on every visit",
+  "body": "Everything from NucleusBook to the footer now sits on a single shared backdrop\n(components/Backdrop.tsx) instead of each desk section carrying its own glow:\nthe Markets grid, brand glows drifting in two layers, nucleus orbit rings, a\nsignal line down each side drawn by the scroll, data streams, pulsing nodes,\nand particles pinned to the viewport. All of it runs off one scroll progress.\nOn phones the side signal lines are off and the streams sit at the edges, so\nnothing crosses the text.\n\nSection spacing is the 2f309df pass; on top of it only the final CTA and its\ncard are tighter. No sizes changed.\n\nThe entrance now plays on every visit and refresh, once per page load, instead\nof once per browser session. Navigating inside the site still does not replay it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "builtAt": "2026-11-30T10:35:11.241Z"
 }
