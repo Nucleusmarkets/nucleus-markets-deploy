@@ -15,14 +15,20 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <!--
+      Inter as a variable axis rather than three fixed cuts, so weights in between
+      are available and the browser fetches one file instead of three. Space Grotesk
+      replaces Sora for display: it has more character at headline size and its
+      figures sit better next to the mono labels this site leans on.
+    -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <!--
       No hero preload any more. The landing page paints its hero on a canvas, so
       preloading the old still spent a high-priority fetch on an image the page
       never shows. It is still the og:image above, which is a separate job.
     -->
-    <script type="module" crossorigin src="/assets/index-CbhRKsaP.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BO8lThYs.css">
+    <script type="module" crossorigin src="/assets/index-BXy8-LJf.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BOQYw2FB.css">
   </head>
   <body>
     <div id="root"></div>
