@@ -1,6 +1,6 @@
 {
-  "commit": "7392153",
-  "subject": "Make the nucleus follow the mouse properly",
-  "body": "It already leaned toward the cursor, but only about 14 degrees of yaw, which is\nnot enough to notice - it read as drift rather than as a response. Three\nchanges, and the third is the one that matters:\n\n  - The turn is wider. Yaw roughly doubles, pitch nearly so, so crossing the\n    hero actually swings the thing round.\n  - It drifts a few pixels toward the pointer as well. Rotation alone reads as\n    the object noticing you; a little translation reads as it leaning in.\n  - THE SHELLS TURN FURTHER THAN THE CORE. That difference between the layers\n    is what makes it read as a solid object seen from a new angle. One shared\n    lean across everything looks like a sticker on a turntable, however far it\n    turns.\n\nEased at 0.07 rather than snapped, so it glides after the cursor instead of\ntwitching on every mouse event, and the listener is still only attached when\nthe visitor has not asked for reduced motion.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-11-30T22:35:37.635Z"
+  "commit": "4547ef1",
+  "subject": "Close the gaps between sections, and centre Why Nucleus",
+  "body": "THE SEAM STOPS COSTING HEIGHT. It is 56px tall with -28px of margin a side, so\nit contributes nothing to the flow and draws its thread inside the padding the\ntwo sections already have. It was adding its full height on top of both\npaddings, which was most of the gap.\n\nSECTIONS come in again: Markets, Why Nucleus, 10X, Accounts and Partners from\n64/80 a side to 48/56, and the three desk sections from 56/64 to 40/48 since\nthey run consecutively.\n\nTHE ORBIT STAGE drops from 520px to 460px. The lowest node sits about 170px\nbelow centre, so the rest was empty stage under the ring rather than breathing\nroom - which is the gap between the orbit and NucleusBook.\n\nWHY NUCLEUS IS CENTRED. It was left-aligned over a centred orbit, the same\nmismatch Markets had: a heading introducing a thing it does not sit above.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-11-30T22:46:34.178Z"
 }
