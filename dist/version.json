@@ -1,6 +1,6 @@
 {
-  "commit": "83f9b13",
-  "subject": "Drop the Markets pagination, and tighten the join below it",
-  "body": "THE PAGINATION IS GONE. The filters above the grid were always the real\nnavigation - picking a group is faster than stepping through pages of mixed\nones - and paging meant an instrument could sit two clicks away with nothing on\nscreen saying it was there at all. The grid now shows everything in the active\nfilter, which is at most thirteen for any single group and fifty-three for All.\n\nTook PER_PAGE, the page state, the slice and the chevron imports out with it,\nand the All blurb no longer talks about pages it no longer has.\n\nTHE JOIN under Markets was a 56px-too-tall seam sitting between two section\npaddings, which is the gap in the screenshot. The seam is 56px rather than\n120px now, so the thread still draws through the join without holding the two\nsections that far apart.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-11-30T11:33:58.926Z"
+  "commit": "a020431",
+  "subject": "Remove the hero eyebrow pill",
+  "body": "The headline leads on its own now. The asset classes are named in the sentence\nunder it, so the pill was repeating what the next line already said, and the\ninstruments import went with it.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-11-30T11:46:39.945Z"
 }
