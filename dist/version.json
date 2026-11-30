@@ -1,6 +1,6 @@
 {
-  "commit": "a85a345",
-  "subject": "Make the middle readable again",
-  "body": "The core was drawn directly behind the section's body copy and was bright\nenough to swallow it - slate text over a white-hot centre is unreadable however\nnicely the centre is tuned.\n\nTwo changes, because one was not enough on its own. The core is dimmer and\nsmaller: white centre down from 0.5 to 0.17, halo roughly halved, nucleons down\nto a fifth, radius from 0.36 to 0.26 of the ring. And the arriving charge fades\nas it reaches the middle rather than landing at full brightness on the text.\n\nThen a scrim behind the copy - a dark radial that fades out before it reaches\nthe ring. Tuning the canvas alone would leave this one animation frame away\nfrom being unreadable again; the scrim means the text is legible whatever the\ncore happens to be doing.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-11-30T10:09:47.046Z"
+  "commit": "515b761",
+  "subject": "Make the journal visual an actual journal",
+  "body": "Four label-and-placeholder rows was a wireframe, not a journal. It is a real\nentry now, cycling through three: the symbol and side as chips, a sketch of how\nthe move went, the setup and the invalidation written out, tags along the\nbottom, and an outcome chip that colours with it. The sketch redraws each time\nthe entry changes.\n\nWhat is deliberately NOT in it: no entry price, no exit price, no profit, no\npercentage, no axis on the chart. The shape of a journal is the symbol, the\nside, why you took it, what would have made you wrong and what it did - all of\nwhich can be shown truthfully. The moment a figure appears it becomes an\ninvented trade on a broker's page, which is the one thing this cannot be. The\noutcome is qualitative - target, stopped, scratched - for the same reason, and\nit still says illustrative on its face.\n\npathLength is driven as a motion value rather than an animate target: the SVG\nattribute's own number type collides with framer's otherwise. Same pattern the\nDive line already uses.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-11-30T10:13:39.404Z"
 }
