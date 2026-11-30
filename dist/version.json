@@ -1,6 +1,6 @@
 {
-  "commit": "a020431",
-  "subject": "Remove the hero eyebrow pill",
-  "body": "The headline leads on its own now. The asset classes are named in the sentence\nunder it, so the pill was repeating what the next line already said, and the\ninstruments import went with it.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-11-30T11:46:39.945Z"
+  "commit": "b55327b",
+  "subject": "Give the hero subhead a hook",
+  "body": "It was accurate but flat - three clauses of fact with nothing to catch on.\nIt leads with a line now and backs it up underneath:\n\n  One account. Every market. Nothing you can't check.\n\n  Forex, metals, indices, energy and crypto - the cost on screen before you\n  trade, one wallet behind every account, and every order recorded in your\n  portal.\n\nThe hook is one a broker can actually stand behind. \"Nothing you can't check\"\nis a claim about the portal and the ledger, both of which exist and both of\nwhich the rest of the page describes. That is the difference between it and\n\"fast execution\", which was a claim about a platform that is not connected.\n\nThe lead sits in white and the detail in slate, so the eye takes the hook first\nand the substance second rather than meeting one grey block.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-11-30T11:48:00.589Z"
 }
