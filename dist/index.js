@@ -37,8 +37,8 @@ function db() {
   if (!pool) throw new Error("DATABASE_URL is not set");
   return pool;
 }
-async function query(text, params = []) {
-  return db().query(text, params);
+async function query(text2, params = []) {
+  return db().query(text2, params);
 }
 async function withTransaction(fn) {
   const client = await db().connect();
@@ -314,7 +314,40 @@ var statements = [
   // "Continue with Google": the stable Google account id, not the email, is what
   // identifies a returning Google user, since an address can change hands.
   `alter table users add column if not exists google_sub text`,
-  `create unique index if not exists users_google_sub_key on users (google_sub) where google_sub is not null`
+  `create unique index if not exists users_google_sub_key on users (google_sub) where google_sub is not null`,
+  /*
+   * NucleusBook. A journal entry is the half of a trade a statement cannot hold:
+   * why it was taken, what would have made it wrong, and what it did.
+   *
+   * `source` separates what the customer typed from what will later arrive from the
+   * platform. Auto-imported rows land as 'platform' when TradeLocker is connected,
+   * and the customer's own notes stay attached to them - which is why the note
+   * columns are nullable and the trade columns are not owned by either source.
+   *
+   * No money columns on purpose. Balances are summed from ledger_entries and nowhere
+   * else, and a journal that carried its own P&L would be a second, disagreeing
+   * answer to a question the ledger already answers.
+   */
+  `create table if not exists journal_entries (
+     id            bigserial   primary key,
+     user_id       bigint      not null references users(id) on delete cascade,
+     symbol        text        not null,
+     side          text        not null check (side in ('long','short')),
+     outcome       text        not null default 'open'
+                               check (outcome in ('open','target','stopped','scratched')),
+     setup         text,
+     invalidation  text,
+     notes         text,
+     tags          text[]      not null default '{}',
+     opened_at     timestamptz,
+     closed_at     timestamptz,
+     source        text        not null default 'manual' check (source in ('manual','platform')),
+     created_at    timestamptz not null default now(),
+     updated_at    timestamptz not null default now()
+   )`,
+  // Every read is "this customer's entries, newest first".
+  `create index if not exists journal_entries_user_idx
+     on journal_entries (user_id, created_at desc)`
 ];
 async function syncAdmins() {
   const emails = (process.env.ADMIN_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
@@ -868,7 +901,7 @@ function deployEmail(info, site) {
   const subject = `Nucleus Markets deployed - ${info.subject}`.slice(0, 180);
   const safeSubject = escapeHtml(info.subject);
   const safeBody = info.body ? escapeHtml(info.body).replace(/\n/g, "<br>") : "";
-  const when = new Date(info.builtAt ?? Date.now()).toUTCString();
+  const when2 = new Date(info.builtAt ?? Date.now()).toUTCString();
   const html = `<!doctype html>
 <html><body style="margin:0;background:#05060d;font-family:-apple-system,Segoe UI,Inter,Helvetica,Arial,sans-serif;color:#e6e8f2">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#05060d;padding:40px 16px">
@@ -878,7 +911,7 @@ function deployEmail(info, site) {
           <p style="margin:0;font-size:12px;letter-spacing:4px;color:#22b5f3;text-transform:uppercase">Nucleus Markets</p>
           <h1 style="margin:14px 0 0;font-size:22px;line-height:1.3;color:#ffffff;font-weight:600">${safeSubject}</h1>
           <p style="margin:10px 0 0;font-size:13px;color:#6b7391">
-            <code style="color:#8fa0bd">${escapeHtml(info.commit)}</code> &middot; ${when}
+            <code style="color:#8fa0bd">${escapeHtml(info.commit)}</code> &middot; ${when2}
           </p>
           ${safeBody ? `<div style="margin:22px 0 0;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;font-size:14px;line-height:1.65;color:#aab0c6">${safeBody}</div>` : ""}
           <p style="margin:26px 0 0">
@@ -892,17 +925,17 @@ function deployEmail(info, site) {
     </td></tr>
   </table>
 </body></html>`;
-  const text = [
+  const text2 = [
     "Nucleus Markets - deployed",
     "",
     info.subject,
-    `${info.commit} - ${when}`,
+    `${info.commit} - ${when2}`,
     info.body ? `
 ${info.body}` : "",
     "",
     `Back office: ${site}/admin`
   ].join("\n");
-  return { subject, html, text };
+  return { subject, html, text: text2 };
 }
 
 // server/auth.ts
@@ -2363,9 +2396,195 @@ walletRouter.post("/withdrawals", async (req, res, next) => {
   }
 });
 
+// server/journal.ts
+import { Router as Router5 } from "express";
+var SIDES = /* @__PURE__ */ new Set(["long", "short"]);
+var OUTCOMES = /* @__PURE__ */ new Set(["open", "target", "stopped", "scratched"]);
+var MAX_SYMBOL = 24;
+var MAX_LINE = 240;
+var MAX_NOTES = 4e3;
+var MAX_TAGS = 8;
+var MAX_TAG = 24;
+var PAGE = 50;
+function text(v, max2) {
+  if (typeof v !== "string") return null;
+  const s = v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim();
+  return s ? s.slice(0, max2) : null;
+}
+function when(v) {
+  if (typeof v !== "string" || !v.trim()) return null;
+  const t = Date.parse(v);
+  if (!Number.isFinite(t)) return null;
+  const year = new Date(t).getUTCFullYear();
+  if (year < 2e3 || year > 2100) return null;
+  return new Date(t).toISOString();
+}
+function parse(body) {
+  const b = body ?? {};
+  const symbol = text(b.symbol, MAX_SYMBOL);
+  if (!symbol) return { ok: false, message: "A symbol is needed." };
+  const side = typeof b.side === "string" ? b.side.toLowerCase() : "";
+  if (!SIDES.has(side)) return { ok: false, message: "Side must be long or short." };
+  const outcome = typeof b.outcome === "string" ? b.outcome.toLowerCase() : "open";
+  if (!OUTCOMES.has(outcome)) return { ok: false, message: "That outcome isn't one we store." };
+  const rawTags = Array.isArray(b.tags) ? b.tags : [];
+  const tags = [];
+  for (const t of rawTags) {
+    const clean2 = text(t, MAX_TAG);
+    if (clean2 && !tags.some((x) => x.toLowerCase() === clean2.toLowerCase())) tags.push(clean2);
+    if (tags.length >= MAX_TAGS) break;
+  }
+  const openedAt = when(b.openedAt);
+  const closedAt = when(b.closedAt);
+  if (openedAt && closedAt && Date.parse(closedAt) < Date.parse(openedAt)) {
+    return { ok: false, message: "A trade cannot close before it opens." };
+  }
+  return {
+    ok: true,
+    value: {
+      symbol,
+      side,
+      outcome,
+      setup: text(b.setup, MAX_LINE),
+      invalidation: text(b.invalidation, MAX_LINE),
+      notes: text(b.notes, MAX_NOTES),
+      tags,
+      openedAt,
+      closedAt
+    }
+  };
+}
+var COLUMNS = `id, symbol, side, outcome, setup, invalidation, notes, tags,
+                 opened_at, closed_at, source, created_at, updated_at`;
+var shape = (r) => ({
+  id: String(r.id),
+  symbol: r.symbol,
+  side: r.side,
+  outcome: r.outcome,
+  setup: r.setup,
+  invalidation: r.invalidation,
+  notes: r.notes,
+  tags: r.tags ?? [],
+  openedAt: r.opened_at ? r.opened_at.toISOString() : null,
+  closedAt: r.closed_at ? r.closed_at.toISOString() : null,
+  source: r.source,
+  createdAt: r.created_at.toISOString(),
+  updatedAt: r.updated_at.toISOString()
+});
+var journalRouter = Router5();
+journalRouter.use(requireAuth);
+journalRouter.get("/", async (req, res, next) => {
+  try {
+    const userId = req.user.id;
+    const before = Number(req.query.before);
+    const cursor = Number.isFinite(before) && before > 0 ? before : null;
+    const rows = await query(
+      `select ${COLUMNS}
+         from journal_entries
+        where user_id = $1
+          and ($2::bigint is null or id < $2::bigint)
+        order by id desc
+        limit ${PAGE + 1}`,
+      [userId, cursor]
+    );
+    const hasMore = rows.rows.length > PAGE;
+    const page = hasMore ? rows.rows.slice(0, PAGE) : rows.rows;
+    const summary = await query(
+      `select outcome, count(*)::text as n
+         from journal_entries where user_id = $1 group by outcome`,
+      [userId]
+    );
+    const counts = { open: 0, target: 0, stopped: 0, scratched: 0 };
+    for (const r of summary.rows) counts[r.outcome] = Number(r.n);
+    res.json({
+      entries: page.map(shape),
+      counts,
+      total: Object.values(counts).reduce((a, b) => a + b, 0),
+      nextCursor: hasMore ? page[page.length - 1].id : null
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+journalRouter.post("/", async (req, res, next) => {
+  try {
+    const parsed = parse(req.body);
+    if (!parsed.ok) return res.status(400).json({ message: parsed.message });
+    const v = parsed.value;
+    const row = await query(
+      `insert into journal_entries
+         (user_id, symbol, side, outcome, setup, invalidation, notes, tags, opened_at, closed_at)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+       returning ${COLUMNS}`,
+      [
+        req.user.id,
+        v.symbol,
+        v.side,
+        v.outcome,
+        v.setup,
+        v.invalidation,
+        v.notes,
+        v.tags,
+        v.openedAt,
+        v.closedAt
+      ]
+    );
+    res.status(201).json({ entry: shape(row.rows[0]) });
+  } catch (err) {
+    next(err);
+  }
+});
+journalRouter.patch("/:id", async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isFinite(id)) return res.status(404).json({ message: "No such entry." });
+    const parsed = parse(req.body);
+    if (!parsed.ok) return res.status(400).json({ message: parsed.message });
+    const v = parsed.value;
+    const row = await query(
+      `update journal_entries
+          set symbol = $3, side = $4, outcome = $5, setup = $6, invalidation = $7,
+              notes = $8, tags = $9, opened_at = $10, closed_at = $11, updated_at = now()
+        where id = $1 and user_id = $2
+        returning ${COLUMNS}`,
+      [
+        id,
+        req.user.id,
+        v.symbol,
+        v.side,
+        v.outcome,
+        v.setup,
+        v.invalidation,
+        v.notes,
+        v.tags,
+        v.openedAt,
+        v.closedAt
+      ]
+    );
+    if (row.rowCount === 0) return res.status(404).json({ message: "No such entry." });
+    res.json({ entry: shape(row.rows[0]) });
+  } catch (err) {
+    next(err);
+  }
+});
+journalRouter.delete("/:id", async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isFinite(id)) return res.status(404).json({ message: "No such entry." });
+    const done = await query(`delete from journal_entries where id = $1 and user_id = $2`, [
+      id,
+      req.user.id
+    ]);
+    if (done.rowCount === 0) return res.status(404).json({ message: "No such entry." });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // server/google.ts
 import { createHash as createHash2, randomBytes as randomBytes4, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
-import { Router as Router5 } from "express";
+import { Router as Router6 } from "express";
 var CLIENT_ID = process.env.GOOGLE_CLIENT_ID ?? "";
 var CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET ?? "";
 var SITE = (process.env.SITE_URL ?? "https://nucleusmarkets.com").replace(/\/+$/, "");
@@ -2403,7 +2622,7 @@ function readIdToken(idToken) {
 }
 var clean = (v, max2 = 80) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max2) : "";
 var placeholderHash = () => `scrypt$16384$8$1$${randomBytes4(16).toString("base64")}$${randomBytes4(64).toString("base64")}`;
-var googleRouter = Router5();
+var googleRouter = Router6();
 googleRouter.get("/google/start", (req, res) => {
   const mode = req.query.mode === "register" ? "register" : "login";
   if (!googleEnabled) return fail(res, mode, "off");
@@ -2653,6 +2872,7 @@ if (dbConfigured) {
   app.use("/api/ib", ibRouter);
   app.use("/api/kyc", kycRouter);
   app.use("/api/wallet", walletRouter);
+  app.use("/api/journal", journalRouter);
 } else {
   app.use("/api/auth", (_req, res) => {
     res.status(503).json({

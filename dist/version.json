@@ -1,6 +1,6 @@
 {
-  "commit": "a0fef6b",
-  "subject": "Start the shared background at \"Every market. One core.\"",
-  "body": "The Backdrop now begins at the Dive section instead of the journal, so the\nparticles, grid, glows and rings run behind Markets and Why Nucleus too.\n\nMarkets drops its own grid (the Backdrop draws it), and clips its glow\nsideways only, so the blur no longer ends on a hard line at the section top.\nThe Dive and Why Nucleus glows are masked at their edges for the same reason.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-  "builtAt": "2026-11-30T10:47:48.915Z"
+  "commit": "0457239",
+  "subject": "Group the panel nav, and drop the Dive section",
+  "body": "TEN DESTINATIONS is too many to scan as one list, so the sidebar is grouped by\nwhat the customer is there to do rather than by which part of the system owns\nit: Money (Funds, 10X), Desk (NucleusBook, Copy trading, Copier, PAMM) and\nAccount (Identity, Partner, Settings). Dashboard sits above them with no\nheading, because a heading over a single item is furniture.\n\nExpanded shows the headings; collapsed shows a short rule in their place, so\nthe grouping survives the rail instead of becoming one undifferentiated column\nof icons.\n\nNAV_GROUPS is deliberately not `as const` - it makes flatMap infer a union of\ntuples rather than one array, and PORTAL_NAV is derived from it so the flat\nlist can never drift from the grouped one.\n\nDIVE IS GONE. It was a headline, a line and the catalogue, and Markets covers\nthe catalogue properly a screen later. Its market tiles were the only part\nworth keeping and Markets already has them. The shared Backdrop simply starts\nat Markets now.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-11-30T10:52:58.068Z"
 }
