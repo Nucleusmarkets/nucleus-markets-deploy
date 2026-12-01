@@ -1,6 +1,6 @@
 {
-  "commit": "d67e843",
-  "subject": "Show the HUD rail on any window wider than a phone",
-  "body": "Every piece of the floating rail was gated on lg: (1024px), so a browser\nwindow even slightly narrower fell through to the phone path - a hamburger\nand a drawer - and the rail never appeared at all. It now starts at md:\n(768px); only a real phone gets the drawer.\n\nBetween 768 and 1023 the rail is always the icon strip whatever the stored\npin preference says, because a pinned 252px panel on an 800px window leaves\nthe dashboard a column. Hover still flies it open as an overlay, and the\ngutter follows what is pinned, so nothing reflows.\n\nAlso give the glass something to catch. At 35% over a near-black page with\na 9% border the pane was close to invisible: more body, a brighter edge and\na sheen down the face.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-12-01T08:01:50.760Z"
+  "commit": "c635859",
+  "subject": "Never let the rail cover the page",
+  "body": "Hovering the rail flew the labelled panel open on top of the dashboard: it\nswallowed the heading, and the hover that opened it is the one you make on\nthe way to a tab. The strip of tabs is the interface now - always there,\nalways one width, with the page's gutter reserved for it, so nothing is\never underneath the glass. Pointing at a tab flies its name out beside the\nrail instead. Widening is a deliberate click on the pin, and only where the\npage has room to make way for it.\n\nThe strip is also the default now, so nobody meets the wide panel without\nasking for it. That flips the stored preference, hence the new key.\n\nAnd the nav no longer scrolls while narrow: overflow-x: visible cannot\ncoexist with overflow-y: auto, so the scroll container was clipping the\nflyout labels - the only labels the strip has.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-12-01T08:06:46.880Z"
 }
