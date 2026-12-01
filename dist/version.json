@@ -1,6 +1,6 @@
 {
-  "commit": "184b107",
-  "subject": "Make the NucleusBook columns end on the same line",
-  "body": "The calendar left the text column about four hundred pixels taller than\nthe journal card beside it, so the row finished with a void on the right.\nThe Nucleus Read panel moves out of the full-width row and under that card,\nwhich gives the right column the height it was missing, and the columns\nstretch so the last card closes whatever gap is left. Analytics keeps the\nfull width to itself.\n\nAlso stop the entry card collapsing. AnimatePresence mode=\"wait\" renders\nnothing between the exit and the enter, so for four tenths of a second\nevery cycle the card was just its header and footer and everything below\nit jumped up. The well holds its own height now - which is also what that\ncard looks like in a screenshot caught mid-swap.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-12-01T08:16:17.411Z"
+  "commit": "af4e5d9",
+  "subject": "Make the rail glyphs on glass, and nothing else",
+  "body": "Icons only, always. No wide mode, no pin, no remembered preference: the\nrail never changes width, so it never unfurls over what you came to read\nand never asks you to decide anything about it. Pointing at a glyph flies\nits name out beside the rail, which is the whole of the labelling.\n\nThe glass goes properly translucent. A border and a filled card made a\ncolumn pasted to the side of the page; a breath of light over a heavy blur\nmakes a pane the dashboard runs on underneath. That is the difference\nbetween a sidebar and an instrument.\n\nThe labels used to sit in the DOM at opacity 0 so the rail could slide.\nIt does not slide any more, and invisible text still takes up width, which\nis what pushed the glyphs off centre in the strip. They are gone, and the\nglyphs centre.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-12-01T08:26:07.311Z"
 }
