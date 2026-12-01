@@ -1,6 +1,6 @@
 {
-  "commit": "c635859",
-  "subject": "Never let the rail cover the page",
-  "body": "Hovering the rail flew the labelled panel open on top of the dashboard: it\nswallowed the heading, and the hover that opened it is the one you make on\nthe way to a tab. The strip of tabs is the interface now - always there,\nalways one width, with the page's gutter reserved for it, so nothing is\never underneath the glass. Pointing at a tab flies its name out beside the\nrail instead. Widening is a deliberate click on the pin, and only where the\npage has room to make way for it.\n\nThe strip is also the default now, so nobody meets the wide panel without\nasking for it. That flips the stored preference, hence the new key.\n\nAnd the nav no longer scrolls while narrow: overflow-x: visible cannot\ncoexist with overflow-y: auto, so the scroll container was clipping the\nflyout labels - the only labels the strip has.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-12-01T08:06:46.880Z"
+  "commit": "184b107",
+  "subject": "Make the NucleusBook columns end on the same line",
+  "body": "The calendar left the text column about four hundred pixels taller than\nthe journal card beside it, so the row finished with a void on the right.\nThe Nucleus Read panel moves out of the full-width row and under that card,\nwhich gives the right column the height it was missing, and the columns\nstretch so the last card closes whatever gap is left. Analytics keeps the\nfull width to itself.\n\nAlso stop the entry card collapsing. AnimatePresence mode=\"wait\" renders\nnothing between the exit and the enter, so for four tenths of a second\nevery cycle the card was just its header and footer and everything below\nit jumped up. The well holds its own height now - which is also what that\ncard looks like in a screenshot caught mid-swap.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-12-01T08:16:17.411Z"
 }
