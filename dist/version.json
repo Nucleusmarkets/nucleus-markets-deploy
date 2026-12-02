@@ -1,6 +1,6 @@
 {
-  "commit": "af4e5d9",
-  "subject": "Make the rail glyphs on glass, and nothing else",
-  "body": "Icons only, always. No wide mode, no pin, no remembered preference: the\nrail never changes width, so it never unfurls over what you came to read\nand never asks you to decide anything about it. Pointing at a glyph flies\nits name out beside the rail, which is the whole of the labelling.\n\nThe glass goes properly translucent. A border and a filled card made a\ncolumn pasted to the side of the page; a breath of light over a heavy blur\nmakes a pane the dashboard runs on underneath. That is the difference\nbetween a sidebar and an instrument.\n\nThe labels used to sit in the DOM at opacity 0 so the rail could slide.\nIt does not slide any more, and invisible text still takes up width, which\nis what pushed the glyphs off centre in the strip. They are gone, and the\nglyphs centre.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-12-01T08:26:07.311Z"
+  "commit": "b3b5079",
+  "subject": "Put the rail inside the frame",
+  "body": "It was its own floating pane with the page set back from it, which made\ntwo objects sitting on a desk. It is a column inside the console now: one\npane of glass holds the glyphs and the dashboard, divided by a hairline,\nso the thing reads as a single instrument rather than a menu parked next\nto a screen.\n\nSticky rather than fixed, because it belongs to the frame - it scrolls up\nwith it and then holds. self-start too: a stretched flex child cannot\nstick, and the column would have ridden the whole page down.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+  "builtAt": "2026-12-02T05:36:16.740Z"
 }

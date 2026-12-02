@@ -1,1 +1,0 @@
-import{u as r,r as s,j as t,b as a}from"./index-DQB2HioJ.js";function i(){const[,e]=r();return s.useEffect(()=>e("/portal/partner",{replace:!0}),[e]),t.jsx("div",{className:"flex min-h-[100svh] items-center justify-center",children:t.jsx(a,{className:"animate-spin text-core",size:28})})}export{i as default};
