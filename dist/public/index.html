@@ -21,16 +21,19 @@
       replaces Sora for display: it has more character at headline size and its
       figures sit better next to the mono labels this site leans on.
     -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <!-- Fetched early but without blocking first paint; client/src/main.tsx switches it to a
+         stylesheet (an inline onload= would be blocked by our script-src 'self' CSP). -->
+    <link id="gfonts" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" /></noscript>
     <!--
       No hero preload any more. The landing page paints its hero on a canvas, so
       preloading the old still spent a high-priority fetch on an image the page
       never shows. It is still the og:image above, which is a separate job.
     -->
-    <script type="module" crossorigin src="/assets/index-CwzILFdN.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CfbunXFe.css">
+    <script type="module" crossorigin src="/assets/index-elItiXvX.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Xxi0KGoe.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>

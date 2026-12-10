@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /portal
+
+Sitemap: https://www.nucleusmarkets.com/sitemap.xml

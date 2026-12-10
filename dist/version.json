@@ -1,6 +1,6 @@
 {
-  "commit": "b3b5079",
-  "subject": "Put the rail inside the frame",
-  "body": "It was its own floating pane with the page set back from it, which made\ntwo objects sitting on a desk. It is a column inside the console now: one\npane of glass holds the glyphs and the dashboard, divided by a hairline,\nso the thing reads as a single instrument rather than a menu parked next\nto a screen.\n\nSticky rather than fixed, because it belongs to the frame - it scrolls up\nwith it and then holds. self-start too: a stretched flex child cannot\nstick, and the column would have ridden the whole page down.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
-  "builtAt": "2026-12-02T05:36:16.740Z"
+  "commit": "ddbcd87",
+  "subject": "Fix intro canvas error, non-blocking fonts, robots.txt",
+  "body": "- Entrance: clamp the depth factor so neurons flying in from behind the camera\n  no longer give createRadialGradient/arc a negative radius (IndexSizeError on\n  every page load, which also skipped the rest of those frames).\n- Google Fonts CSS is preloaded and switched on from main.tsx instead of\n  blocking first paint (an inline onload= would be blocked by our CSP).\n- robots.txt (was falling through to the SPA HTML).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "builtAt": "2026-12-10T06:08:34.859Z"
 }
