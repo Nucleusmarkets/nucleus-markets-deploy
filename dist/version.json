@@ -1,6 +1,6 @@
 {
-  "commit": "ddbcd87",
-  "subject": "Fix intro canvas error, non-blocking fonts, robots.txt",
-  "body": "- Entrance: clamp the depth factor so neurons flying in from behind the camera\n  no longer give createRadialGradient/arc a negative radius (IndexSizeError on\n  every page load, which also skipped the rest of those frames).\n- Google Fonts CSS is preloaded and switched on from main.tsx instead of\n  blocking first paint (an inline onload= would be blocked by our CSP).\n- robots.txt (was falling through to the SPA HTML).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-  "builtAt": "2026-12-10T06:08:34.859Z"
+  "commit": "a864861",
+  "subject": "Faster scrolling on phones",
+  "body": "Lighter glows and blur on small screens, background animations hold still while you scroll, and no smooth-scroll script on touch devices.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>",
+  "builtAt": "2026-12-16T06:33:21.980Z"
 }
