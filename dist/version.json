@@ -1,6 +1,6 @@
 {
-  "commit": "a864861",
-  "subject": "Faster scrolling on phones",
-  "body": "Lighter glows and blur on small screens, background animations hold still while you scroll, and no smooth-scroll script on touch devices.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>",
-  "builtAt": "2026-12-16T06:33:21.980Z"
+  "commit": "37c95e1",
+  "subject": "Start the opening only once the page is calm",
+  "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "builtAt": "2026-12-25T23:24:58.647Z"
 }
