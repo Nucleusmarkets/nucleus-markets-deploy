@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /api/
 Disallow: /portal
 
-Sitemap: https://www.nucleusmarkets.com/sitemap.xml
+Sitemap: https://nucleusmarkets.com/sitemap.xml

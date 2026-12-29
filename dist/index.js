@@ -2823,6 +2823,57 @@ async function announceDeploy(dir) {
   }
 }
 
+// server/pages.ts
+var ORIGIN = "https://nucleusmarkets.com";
+var PUBLIC = {
+  "/": {
+    title: "Nucleus Markets | Trade at the core",
+    description: "Nucleus Markets: trade forex, metals, indices and crypto from one fast, transparent account."
+  },
+  "/register": {
+    title: "Open your account | Nucleus Markets",
+    description: "Open a Nucleus Markets account to trade forex, metals, indices and crypto from one place."
+  },
+  "/login": {
+    title: "Log in | Nucleus Markets",
+    description: "Log in to your Nucleus Markets account."
+  },
+  "/privacy": {
+    title: "Privacy Policy | Nucleus Markets",
+    description: "How Nucleus Markets collects, uses, stores and protects your personal information."
+  },
+  "/terms": {
+    title: "Terms of Business | Nucleus Markets",
+    description: "The terms that apply when you open and use a Nucleus Markets account."
+  },
+  "/risk": {
+    title: "Risk Disclosure & Disclaimer | Nucleus Markets",
+    description: "The risks of trading leveraged products such as forex, metals, indices and crypto with Nucleus Markets."
+  }
+};
+var PRIVATE = /^\/(portal(\/.*)?|admin(\/.*)?|partner|r\/[^/]+|set-password|verify|forgot)$/;
+var esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+function renderPage(template, rawPath) {
+  const path3 = rawPath.toLowerCase().replace(/\/+$/, "") || "/";
+  const page = Object.hasOwn(PUBLIC, path3) ? PUBLIC[path3] : void 0;
+  if (!page) {
+    return {
+      status: PRIVATE.test(path3) ? 200 : 404,
+      html: template.replace("</head>", () => '<meta name="robots" content="noindex" />\n  </head>')
+    };
+  }
+  const url = ORIGIN + path3;
+  const title = esc(page.title);
+  const description = esc(page.description);
+  const html = template.replace(/<title>[^<]*/, () => `<title>${title}`).replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*/g, (_m, a) => a + description).replace(/(<meta property="og:title" content=")[^"]*/, (_m, a) => a + title).replace(
+    "</head>",
+    () => `<link rel="canonical" href="${url}" />
+    <meta property="og:url" content="${url}" />
+  </head>`
+  );
+  return { status: 200, html };
+}
+
 // server/index.ts
 var here = path2.dirname(fileURLToPath(import.meta.url));
 var publicDir = path2.join(here, "public");
@@ -2888,9 +2939,11 @@ if (fs2.existsSync(publicDir)) {
     express.static(path2.join(publicDir, "assets"), { immutable: true, maxAge: "1y" })
   );
   app.use(express.static(publicDir, { maxAge: "1h", index: false }));
-  app.get("*", (_req, res) => {
+  const template = fs2.readFileSync(path2.join(publicDir, "index.html"), "utf8");
+  app.get("*", (req, res) => {
+    const { status, html } = renderPage(template, req.path);
     res.setHeader("Cache-Control", "no-cache");
-    res.sendFile(path2.join(publicDir, "index.html"));
+    res.status(status).type("html").send(html);
   });
 }
 app.use((err, req, res, _next) => {
